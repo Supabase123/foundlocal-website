@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoundLocal — Get Your Business Found Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0d;
+    --ink-mid: #3a3a3a;
+    --ink-soft: #6b6b6b;
+    --ink-faint: #a3a3a3;
+    --cream: #faf9f6;
+    --white: #ffffff;
+    --accent: #1a6b3c;
+    --accent-light: #e6f4ec;
+    --accent-mid: #2d9e5f;
+    --accent-dark: #0f4226;
+    --border: #e8e6e1;
+    --border-dark: #d0cdc6;
+    --gold: #c9973a;
+    --gold-light: #fdf4e3;
+    --red-soft: #fff0f0;
+    --red: #d94040;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Syne', sans-serif;
+    line-height: 1.15;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,249,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .nav-logo span {
+    color: var(--accent);
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 2px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-mid);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--ink) !important;
+    color: var(--white) !important;
+    padding: 10px 22px !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent) !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 4px;
+  }
+
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--ink); border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 5% 80px;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.4;
+  }
+
+  .hero-accent-blob {
+    position: absolute;
+    top: 10%; right: -5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(26,107,60,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 780px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border: 1px solid rgba(26,107,60,0.2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 28px;
+    letter-spacing: 0.2px;
+  }
+
+  .hero-badge-dot {
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.7; }
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    line-height: 1.05;
+  }
+
+  .hero h1 .highlight {
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    opacity: 0.3;
+  }
+
+  .hero-desc {
+    font-size: 19px;
+    color: var(--ink-mid);
+    max-width: 560px;
+    line-height: 1.65;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink);
+    color: var(--white);
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1.5px solid var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--ink);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: none;
+    border: 1.5px solid var(--border-dark);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section {
+    padding: 96px 5%;
+  }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1.5px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 560px;
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 56px;
+  }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--ink);
+    padding: 24px 5%;
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px; flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+  }
+
+  .trust-icon {
+    font-size: 16px;
+  }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 36px 32px;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .service-card:hover { background: var(--cream); }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .service-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .service-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 7px;
+    margin-bottom: 24px;
+  }
+
+  .service-features li {
+    font-size: 13px;
+    color: var(--ink-mid);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+
+  .service-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how { background: var(--cream); }
+
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  .steps-row::after {
+    content: '';
+    position: absolute;
+    top: 28px; left: 10%; right: 10%;
+    height: 1px;
+    background: var(--border-dark);
+    z-index: 0;
+  }
+
+  .step {
+    text-align: center;
+    padding: 0 24px;
+    position: relative; z-index: 1;
+  }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1.5px solid var(--border-dark);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .step-active .step-num {
+    background: var(--ink);
+    color: var(--white);
+    border-color: var(--ink);
+  }
+
+  .step h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+  }
+
+  .step p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ─── WHY US ─── */
+  .why { background: var(--cream); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .why-points {
+    display: flex; flex-direction: column; gap: 28px;
+  }
+
+  .why-point {
+    display: flex; gap: 18px; align-items: flex-start;
+  }
+
+  .why-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .why-text h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+
+  .why-text p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  .why-visual {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .why-visual-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+
+  .result-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--cream);
+  }
+
+  .result-icon { font-size: 20px; }
+
+  .result-text {
+    flex: 1;
+  }
+
+  .result-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .result-sub {
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+
+  .result-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+
+  .badge-green {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+  }
+
+  .badge-gold {
+    background: var(--gold-light);
+    color: #7a5a1a;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .contact-info {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  .contact-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .contact-card-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .contact-card-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .contact-card-text span {
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .contact-form {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .form-group {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-mid);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--accent);
+    background: var(--white);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .btn-submit {
+    padding: 15px;
+    background: var(--ink);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  .btn-submit:hover { background: var(--accent); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
+    padding: 48px 5% 32px;
+  }
+
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 32px;
+  }
+
+  .footer-brand .nav-logo { color: var(--white); }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 12px;
+    max-width: 260px;
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    display: flex; gap: 48px; flex-wrap: wrap;
+  }
+
+  .footer-col h5 {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+
+  .footer-col ul a {
+    text-decoration: none;
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: rgba(255,255,255,0.9); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 999;
+    width: 56px; height: 56px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+  }
+
+  .wa-float svg {
+    width: 28px; height: 28px; fill: white;
+  }
+
+  .wa-tooltip {
+    position: absolute;
+    right: 68px;
+    background: var(--ink);
+    color: white;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 8px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .wa-float:hover .wa-tooltip { opacity: 1; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .hero { padding: 100px 5% 60px; }
+    .hero-stats { gap: 24px; }
+
+    .why-grid,
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+
+    .why-visual { display: none; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .steps-row::after { display: none; }
+
+    .trust-bar { gap: 20px; justify-content: flex-start; }
+
+    .footer-links { gap: 32px; }
+
+    section { padding: 64px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="javascript:void(0)" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="nav-logo">
+    <span class="logo-dot"></span>Found<span>Local</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">Services</a></li>
+    <li><a href="javascript:void(0)" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">How it Works</a></li>
+    <li><a href="javascript:void(0)" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">Contact</a></li>
+    <li><a href="https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit" onclick="window.open('https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit','_blank');return false;" class="nav-cta">Get Free Audit →</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-accent-blob"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Serving clients globally · 7-day delivery guarantee
+    </div>
+    <h1>
+      Is your business<br>
+      <span class="highlight">invisible online?</span><br>
+      Let's fix that.
+    </h1>
+    <p class="hero-desc">
+      FoundLocal builds websites and manages Google listings for local businesses — so customers find <em>you</em> before they find your competition.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit" onclick="window.open('https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit','_blank');return false;" class="btn-primary">Get Your Free Audit →</a>
+      <a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;" class="btn-secondary">See Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">27%</span>
+        <span class="stat-label">of businesses have no website</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">81%</span>
+        <span class="stat-label">of buyers search online first</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">7 days</span>
+        <span class="stat-label">average delivery time</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" style="font-size: clamp(22px, 3vw, 32px);">No Fee</span>
+        <span class="stat-label">consultation, no commitment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">✓</span> No tech knowledge needed from you</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Mobile-first websites</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Google Maps ranking included</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> USA · UK · India · Australia & more</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Free consultation, no pressure</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">Everything you need<br>to get found online</h2>
+  <p class="section-sub">We handle the tech so you can focus on running your business. From your first website to ranking #1 on Google Maps.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:#e6f4ec;">🌐</div>
+      <h3>Website Design & Development</h3>
+      <p>A professional, fast-loading website that works perfectly on mobile — built and delivered in 5–7 business days.</p>
+      <ul class="service-features">
+        <li>5-page mobile-first website</li>
+        <li>Home, About, Services, Gallery & Contact</li>
+        <li>WhatsApp chat & inquiry form</li>
+        <li>SEO-ready structure</li>
+        <li>Fast loading on all devices</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="background:#fdf4e3;">📍</div>
+      <h3>Google Business Profile</h3>
+      <p>Get your business verified and fully optimised on Google Maps — so customers find you when they search locally.</p>
+      <ul class="service-features">
+        <li>Claim & verify your Google listing</li>
+        <li>Complete profile setup & photos</li>
+        <li>Keyword-optimised description</li>
+        <li>Q&A, posts & attributes setup</li>
+        <li>One-time complete setup</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="background:#f0f4ff;">📈</div>
+      <h3>Local SEO</h3>
+      <p>Rank higher on Google Maps and "near me" searches. Monthly work that compounds over time.</p>
+      <ul class="service-features">
+        <li>Google Maps ranking optimisation</li>
+        <li>Local keyword targeting</li>
+        <li>30+ business directory citations</li>
+        <li>Monthly review strategy</li>
+        <li>Competitor gap analysis</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="background:#fff0f7;">⭐</div>
+      <h3>Review & Reputation Management</h3>
+      <p>More 5-star reviews = more customers. We build your reputation so new customers trust you instantly.</p>
+      <ul class="service-features">
+        <li>Strategy to grow Google reviews</li>
+        <li>Response templates for all reviews</li>
+        <li>Monitor mentions across platforms</li>
+        <li>Monthly reputation reports</li>
+      </ul>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon" style="background:#fff8e6;">🎯</div>
+      <h3>Lead Generation & Google Ads</h3>
+      <p>Pay only for customers who are already searching for your service. We set up and manage your local campaigns.</p>
+      <ul class="service-features">
+        <li>Google Search Ads setup & management</li>
+        <li>Targeted local campaigns</li>
+        <li>Call tracking & conversion setup</li>
+        <li>Monthly performance reports</li>
+      </ul>
+    </div>
+
+    <div class="service-card" style="background: var(--ink);">
+      <div class="service-icon" style="background:rgba(255,255,255,0.08);">📦</div>
+      <h3 style="color:white;">"Get Found" Bundle</h3>
+      <p style="color:rgba(255,255,255,0.6);">The complete package. Website + Google listing + 1 month SEO. Everything a local business needs — in one deal.</p>
+      <ul class="service-features" style="--c:rgba(255,255,255,0.7);">
+        <li style="color:rgba(255,255,255,0.75);">Website (5 pages) + Google setup</li>
+        <li style="color:rgba(255,255,255,0.75);">1 month Local SEO included</li>
+        <li style="color:rgba(255,255,255,0.75);">WhatsApp integration</li>
+        <li style="color:rgba(255,255,255,0.75);">3-month ranking check-in</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label">Process</div>
+  <h2 class="section-title">Live in 7 days,<br>stress-free</h2>
+  <p class="section-sub">We handle everything. You just answer a few questions and approve the final result.</p>
+
+  <div class="steps-row">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Free Audit Call</h4>
+      <p>We review your current online presence and find exactly what's missing. Takes 20 minutes.</p>
+    </div>
+    <div class="step step-active">
+      <div class="step-num">2</div>
+      <h4>We Build It</h4>
+      <p>You share your business details. Our team designs your website and sets up your Google listing.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>You Approve</h4>
+      <p>Review a live preview. Request any changes — we revise until you're 100% happy.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Go Live</h4>
+      <p>Your website goes live and your Google listing is verified. Start getting found immediately.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="about">
+  <div class="section-label">Why FoundLocal</div>
+  <h2 class="section-title">Your competitors already<br>have websites. You should too.</h2>
+
+  <div class="why-grid">
+    <div class="why-points">
+      <div class="why-point">
+        <div class="why-icon">⚡</div>
+        <div class="why-text">
+          <h4>7-Day Delivery Guarantee</h4>
+          <p>We don't drag projects for months. Your website is live within 7 business days — or your money back.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">🌍</div>
+        <div class="why-text">
+          <h4>We Work Globally</h4>
+          <p>Serving businesses across the USA, UK, India, Australia, Canada, UAE and beyond. We know local directories in every market.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">🤝</div>
+        <div class="why-text">
+          <h4>Zero Technical Jargon</h4>
+          <p>You don't need to understand websites. Just tell us about your business — we handle the rest completely.</p>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-icon">📊</div>
+        <div class="why-text">
+          <h4>Results You Can Measure</h4>
+          <p>Monthly reports showing your Google ranking, traffic, and call volume. You'll see exactly what your investment is doing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="why-visual-label">What clients gain after going live</div>
+      <div class="result-item">
+        <span class="result-icon">📞</span>
+        <div class="result-text">
+          <div class="result-title">Inbound calls increased</div>
+          <div class="result-sub">Average 3 months after going live</div>
+        </div>
+        <span class="result-badge badge-green">+40%</span>
+      </div>
+      <div class="result-item">
+        <span class="result-icon">📍</span>
+        <div class="result-text">
+          <div class="result-title">Google Maps visibility</div>
+          <div class="result-sub">Appearing in "near me" searches</div>
+        </div>
+        <span class="result-badge badge-green">Top 3</span>
+      </div>
+      <div class="result-item">
+        <span class="result-icon">⭐</span>
+        <div class="result-text">
+          <div class="result-title">Review count growth</div>
+          <div class="result-sub">First 60 days with review strategy</div>
+        </div>
+        <span class="result-badge badge-gold">2x</span>
+      </div>
+      <div class="result-item">
+        <span class="result-icon">💰</span>
+        <div class="result-text">
+          <div class="result-title">Website ROI timeline</div>
+          <div class="result-sub">Based on our starter website package</div>
+        </div>
+        <span class="result-badge badge-green">6 weeks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Let's get your business<br>found online</h2>
+  <p class="section-sub">Book a free 20-minute audit. No pressure, no commitment — just clarity on what your business needs.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="tel:+919999570379" onclick="window.open('tel:+919999570379');return false;" class="contact-card">
+        <div class="contact-card-icon" style="background:#e6f4ec;">📞</div>
+        <div class="contact-card-text">
+          <strong>Call Us</strong>
+          <span>+91 99995 70379</span>
+        </div>
+      </a>
+
+      <a href="/cdn-cgi/l/email-protection#f386979a87929d929d97cacab3949e929a9fdd909c9e" class="contact-card">
+        <div class="contact-card-icon" style="background:#f0f4ff;">✉️</div>
+        <div class="contact-card-text">
+          <strong>Email Us</strong>
+          <span><span class="__cf_email__" data-cfemail="d6a3b2bfa2b7b8b7b8b2efef96b1bbb7bfbaf8b5b9bb">[email&#160;protected]</span></span>
+        </div>
+      </a>
+
+      <a href="https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit" onclick="window.open('https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit','_blank');return false;" class="contact-card">
+        <div class="contact-card-icon" style="background:#e7fde9;">💬</div>
+        <div class="contact-card-text">
+          <strong>WhatsApp</strong>
+          <span>Chat with us — fastest response</span>
+        </div>
+      </a>
+
+      <div style="padding: 20px; background: var(--accent-light); border: 1px solid rgba(26,107,60,0.15); border-radius: 12px;">
+        <p style="font-size: 13px; color: var(--accent-dark); line-height: 1.65;">
+          <strong style="display:block; margin-bottom:6px;">🕐 Response time</strong>
+          We typically respond within 2–4 hours on business days. WhatsApp is the fastest way to reach us.
+        </p>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contact-form" action="https://formspree.io/f/mkopogjn" method="POST">
+      <input type="hidden" name="_subject" value="New enquiry from FoundLocal website" />
+      <input type="hidden" name="_next" value="https://foundlocal.co/thanks" />
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Smith" name="name" required />
+        </div>
+        <div class="form-group">
+          <label>Business Name</label>
+          <input type="text" placeholder="Smith Plumbing" name="business" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@yourbusiness.com" name="email" required />
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="+1 555 000 0000" name="phone" />
+      </div>
+      <div class="form-group">
+        <label>What do you need?</label>
+        <select name="service">
+          <option value="">Select a service...</option>
+          <option>Website Design & Development</option>
+          <option>Google Business Profile Setup</option>
+          <option>Local SEO</option>
+          <option>Lead Generation & Google Ads</option>
+          <option>"Get Found" Bundle</option>
+          <option>Not sure — just want advice</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell us about your business</label>
+        <textarea rows="4" name="message" placeholder="What does your business do? Where are you located? Any specific goals?"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">
+        Send Message — It's Free →
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="javascript:void(0)" class="nav-logo" style="color:white;">
+        <span class="logo-dot"></span>Found<span>Local</span>
+      </a>
+      <p>Helping local businesses get found online — worldwide. Website, Google listing, SEO and leads.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">Website Design</a></li>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">Google Business</a></li>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">Local SEO</a></li>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">Google Ads</a></li>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">Get Found Bundle</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">About</a></li>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">How It Works</a></li>
+          <li><a href="javascript:void(0)" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});var l=document.querySelector('.nav-links');l.removeAttribute('data-open');l.style.cssText='';return false;">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+919999570379">+91 99995 70379</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#a7d2c3ced3c6c9c6c9c39e9ee7c0cac6cecb89c4c8ca"><span class="__cf_email__" data-cfemail="94e1f0fde0f5faf5faf0adadd4f3f9f5fdf8baf7fbf9">[email&#160;protected]</span></a></li>
+          <li><a href="https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit" onclick="window.open('https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit','_blank');return false;">WhatsApp Chat</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FoundLocal. All rights reserved.</span>
+    <span>Made with purpose — helping local businesses thrive globally.</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit" onclick="window.open('https://wa.me/919999570379?text=Help%20me%20with%20Free%20Google%20Listing%20Audit','_blank');return false;" class="wa-float">
+  <div class="wa-tooltip">Chat on WhatsApp</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+function toggleMenu() {
+  var links = document.querySelector('.nav-links');
+  var isOpen = links.getAttribute('data-open') === '1';
+  if (isOpen) {
+    links.removeAttribute('data-open');
+    links.style.cssText = '';
+  } else {
+    links.setAttribute('data-open', '1');
+    links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:#faf9f6;padding:20px 5% 24px;border-bottom:1px solid #e8e6e1;gap:20px;z-index:99;';
+  }
+}
+
+function handleSubmit(e) {
+  var btn = e.target.querySelector('.btn-submit');
+  btn.innerHTML = 'Sending&#8230;';
+  btn.disabled = true;
+  // Form will natively POST to Formspree
+}
+</script>
+</body>
+</html>
